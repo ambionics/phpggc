@@ -7,7 +7,7 @@ namespace Magento\Framework\Cache\Backend {
 
         function __construct($remote, $lockList) {
             $this->remote = $remote;
-            $this->lockList[] = $lockList;
+            $this->lockList = [$lockList => $lockList];
         }
     }
 }
@@ -22,12 +22,18 @@ namespace Magento\Framework\Interception {
     }
 }
 
-namespace Magento\Framework\App\Filesystem {
+namespace Magento\Framework\Filesystem {
+    // In Magento, $directories is private in this parent class.
     class DirectoryList {
         private $directories;
 
         function __construct($file, $id) {
             $this->directories[$id]['path'] = $file;
         }
+    }
+}
+
+namespace Magento\Framework\App\Filesystem {
+    class DirectoryList extends \Magento\Framework\Filesystem\DirectoryList {
     }
 }

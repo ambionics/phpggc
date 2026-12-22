@@ -4,7 +4,7 @@ namespace GadgetChain\Magento2;
 
 class FI2 extends \PHPGGC\GadgetChain\FileInclude
 {
-    public static $version = '2.4.1 <= 2.4.7+';
+    public static $version = '2.4.1 <= 2.4.9+';
     public static $vector = '__destruct';
     public static $author = 'mcdruid';
     public static $information = 'Your included file must end in .php

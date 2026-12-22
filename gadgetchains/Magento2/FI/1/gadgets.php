@@ -7,7 +7,8 @@ namespace Magento\Framework\Cache\Backend {
 
         function __construct($remote, $lockList) {
             $this->remote = $remote;
-            $this->lockList[] = $lockList;
+            // Magento < 2.4.9 iterates the values of $lockList, >= 2.4.9 its keys.
+            $this->lockList = [$lockList => $lockList];
         }
     }
 }
