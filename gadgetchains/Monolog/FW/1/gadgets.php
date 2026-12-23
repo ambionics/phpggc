@@ -29,6 +29,8 @@ namespace Monolog\Handler
         protected int $bufferSize = 1;
         protected array $buffer;
         protected \Monolog\Level $deduplicationLevel = \Monolog\Level::Debug;
+        // Monolog >= 3.14.0 reads it in flush(); a dynamic property on older versions.
+        private bool $usesDefaultStore = false;
         
         public function __construct($data, $path)
         {
