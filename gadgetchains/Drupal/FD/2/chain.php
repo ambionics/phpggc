@@ -4,10 +4,11 @@ namespace GadgetChain\Drupal;
 
 class FD2 extends \PHPGGC\GadgetChain\FileDelete
 {
-    public static $version = 'Drupal AI module <= 1.0.4';
+    public static $version = 'AI module 1.0.0-alpha8 <= 1.0.4';
     public static $vector = '__destruct';
     public static $author = 'mcdruid';
     public static $information = '
+        See: https://www.drupal.org/sa-contrib-2025-022
         This specifically requires the AI Automators submodule to be enabled.
         Can also achieve RCE via command injection in the filename, but the path
         must pass a check with file_exists(). This could be used in combination
