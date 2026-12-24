@@ -4,7 +4,7 @@ namespace GadgetChain\FuelPHP;
 
 class FD1 extends \PHPGGC\GadgetChain\FileDelete
 {
-    public static $version = '*';  // tested on 1.9-dev
+    public static $version = '1.1 <= 1.2.1, 1.4 <= 1.9.0+';
     public static $vector = '__destruct';
     public static $author = 'reverseth';
 
