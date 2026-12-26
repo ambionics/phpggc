@@ -8,14 +8,14 @@ namespace Cake\Http
 
         public function __construct($function, $parameter)
         {
-            $this->callback = [new \Cake\Command\HelpCommand($function, $parameter), 'loadModel'];
+            $this->callback = [new \Cake\Controller\Controller($function, $parameter), 'loadModel'];
         }
     }
 }
 
-namespace Cake\Command
+namespace Cake\Controller
 {
-    class HelpCommand
+    class Controller
     {
         protected $modelClass;
         protected $_modelFactories;
