@@ -2,9 +2,9 @@
 
 namespace GadgetChain\Drupal;
 
-class RCE1 extends \PHPGGC\GadgetChain\RCE\FunctionCall
+class RCE2 extends \PHPGGC\GadgetChain\RCE\FunctionCall
 {
-    public static $version = '>= 8.0.0 < 10.4.9 || >= 10.5.0 < 10.5.6 || >= 11.0.0 < 11.1.9 || >= 11.2.0 < 11.2.8';
+    public static $version = '>= 10.3.2 < 10.4.9 || >= 10.5.0 < 10.5.6 || >= 11.0.0 < 11.1.9 || >= 11.2.0 < 11.2.8';
     public static $vector = '__destruct';
     public static $author = 'anzuukino aka Yuu';
     public static $information = 

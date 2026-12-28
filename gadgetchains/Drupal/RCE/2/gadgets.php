@@ -47,13 +47,10 @@ namespace Drupal\Core\Database\Transaction {
 
 namespace Drupal\mysql\Driver\Database\mysql {
 
-    use Drupal\Component\DependencyInjection\Container;
     use Drupal\Core\Database\Transaction\TransactionManagerBase;
     use Drupal\Core\Database\Transaction\TransactionManagerInterface;
 
     class TransactionManager extends TransactionManagerBase implements TransactionManagerInterface {
-        protected ?Container $container = null;
-
         public function beginClientTransaction() {}
         public function rollbackClientTransaction() {}
         public function commitClientTransaction() {}
