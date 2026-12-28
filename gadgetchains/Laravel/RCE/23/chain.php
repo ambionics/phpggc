@@ -4,7 +4,7 @@ namespace GadgetChain\Laravel;
 
 class RCE23 extends \PHPGGC\GadgetChain\RCE\PHPCode
 {
-    public static $version = 'v8.62.0 <= ?';
+    public static $version = 'v8.62.0 <= v13.49.0+';
     public static $vector = '__unserialize';
     public static $author = 'maple3142';
 
