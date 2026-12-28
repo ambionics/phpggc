@@ -110,7 +110,9 @@ The `--wrapper` (`-w`) option allows you to define a PHP file containing the fol
 
 - `process_parameters(array $parameters)`: Called right **before** `generate()`, allows to change parameters
 - `process_object(object $object)`: Called right **before** `serialize()`, allows to change the object
-- `process_serialized(string $serialized)`: Called right **after** `serialize()`, allows to change the serialized string
+- `process_serialized(string $serialized)`: Called **after** `serialize()` and the other enhancements, allows to change the serialized string
+
+Use `--wrapper-first` (`-wf`) to call `process_serialized()` before the other enhancements instead (previous behaviour), e.g. if it adds data that they must also process.
 
 For instance, if the vulnerable code looks like this:
 

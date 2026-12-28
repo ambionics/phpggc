@@ -184,7 +184,10 @@ final class PHPGGC
             $enhancements[] = new Enhancement\PlusNumbers(
                 $this->parameters['plus-numbers']
             );
-        $this->enhancements = new Enhancement\Enhancements($enhancements);
+        $this->enhancements = new Enhancement\Enhancements(
+            $enhancements,
+            in_array('wrapper-first', $this->options)
+        );
     }
 
     /**
@@ -614,7 +617,9 @@ final class PHPGGC
         $this->o('     Specifies a file containing at least one wrapper functions:');
         $this->o('       - process_parameters(array $parameters): called right before object is created');
         $this->o('       - process_object(object $object): called right before the payload is serialized');
-        $this->o('       - process_serialized(string $serialized): called right after the payload is serialized');
+        $this->o('       - process_serialized(string $serialized): called after the payload is serialized and enhanced');
+        $this->o('  -wf, --wrapper-first');
+        $this->o('     Calls the wrapper\'s process_serialized() before the other enhancements (previous behaviour)');
         $this->o('');
         $this->o('ENCODING');
         $this->o('  -s, --soft   Soft URLencode');
@@ -677,6 +682,7 @@ final class PHPGGC
             'list' => false,
             'output' => true,
             'wrapper' => true,
+            'wrapper-first' => false,
             # Phar
             'phar' => true,
             'phar-jpeg' => true,
@@ -711,6 +717,7 @@ final class PHPGGC
             'phar-prefix' => 'pp',
             'phar-filename' => 'pf',
             'public-properties' => 'pub',
+            'wrapper-first' => 'wf',
             'new' => 'N',
             'ascii-strings' => 'a',
             'armor-strings' => 'A',
