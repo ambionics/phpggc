@@ -2,9 +2,9 @@
 
 namespace GadgetChain\Laravel;
 
-class RCE23 extends \PHPGGC\GadgetChain\RCE\PHPCode
+class RCE24 extends \PHPGGC\GadgetChain\RCE\PHPCode
 {
-    public static $version = 'symfony/string 7.4.0 <= 8.0.11';
+    public static $version = 'symfony/string 7.4.0 <= 7.4.11, 8.0.0 <= 8.0.11';
     public static $vector = '__unserialize';
     public static $author = 'Mechazawa';
     public static $information = '
@@ -21,7 +21,7 @@ class RCE23 extends \PHPGGC\GadgetChain\RCE\PHPCode
         both type the "string" property and assign it inside __unserialize() are
         affected: the 7.4 and 8.0 lines. Symfony hardened the component to reject
         Stringable objects during unserialization (2026-05-23), shipped in
-        7.4.13 / 8.0.12 / 8.1.0, so patched releases are safe. 6.4 and earlier are
+        7.4.13 / 8.0.13 / 8.1.0, so patched releases are safe. 6.4 and earlier are
         not affected, as the property is untyped there and the is_string() guard
         in __wakeup() stops the chain.
     ';

@@ -43,22 +43,15 @@ namespace Laravel\SerializableClosure\Serializers
 {
     class Native
     {
-        public $code;
+        public $use = [];
+        public $function;
+        public $scope = null;
+        public $this = null;
+        public $self = '00000000000000050000000000000000';
 
         public function __construct($code)
         {
-            $this->code = $code;
-        }
-
-        public function __serialize()
-        {
-            return [
-                'use' => [],
-                'function' => 'static function () { ' . $this->code . ' }',
-                'scope' => null,
-                'this' => null,
-                'self' => '00000000000000050000000000000000',
-            ];
+            $this->function = 'static function () { ' . $code . ' }';
         }
     }
 }
