@@ -17,6 +17,7 @@ class Smarty_Template_Cached
 {
     public $lock_id = null;
     public $is_locked = true;
+    public $handler;
 
     public function __construct()
     {
@@ -40,6 +41,7 @@ class Smarty extends Smarty_Internal_TemplateBase
     public $cache_locking = true;
     public $cache_dir;
     public $use_sub_dirs;
+    public $cache;
     public function __construct(){
         $this->cache_locking = 1;
         $this->cache_dir = "/";
