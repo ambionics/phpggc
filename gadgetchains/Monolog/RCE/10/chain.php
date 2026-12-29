@@ -4,7 +4,7 @@ namespace GadgetChain\Monolog;
 
 class RCE10 extends \PHPGGC\GadgetChain\RCE\Command
 {
-    public static $version = '3.0.0 <= 3.10.0+';
+    public static $version = '3.0.0 <= 3.14.0+';
     public static $vector = '__destruct';
     public static $author = '0xbro';
     public static $information = '
@@ -14,12 +14,12 @@ class RCE10 extends \PHPGGC\GadgetChain\RCE\Command
         FingersCrossedHandler::__destruct()   [Handler base]
         → close()
             → flushBuffer()
-                passthruLevel = 500 (non-null) → filter runs
-                buffer[0]["level"] = 500 >= 500 → record passes
+                passthruLevel = 100 (non-null) → filter runs
+                buffer[0]["level"] = 100 >= 100 → record passes
                 getHandler() → ProcessHandler (already HandlerInterface) returned directly
                 ProcessHandler::handleBatch([$record])
                     → AbstractProcessingHandler::handle($record)
-                        isHandling(): 500 >= 100 → true
+                        isHandling(): 100 >= 100 → true
                         getFormatter() → null → new LineFormatter()
                         LineFormatter::format($record)   ← DateTimeImmutable in record["datetime"]
                         ProcessHandler::write($record)

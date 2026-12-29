@@ -25,7 +25,7 @@ namespace Monolog {
         public function __construct() {
             $this->datetime = new \DateTimeImmutable("2024-01-01 00:00:00");
             $this->channel = "app";
-            $this->level = Level::Critical;
+            $this->level = Level::Debug;
             $this->message = "x";
             $this->context = [];
             $this->extra = [];
@@ -48,13 +48,12 @@ abstract class AbstractHandler {
         }
     }
 
-    class FingersCrossedHandler extends AbstractHandler {
+    class FingersCrossedHandler {
         protected $passthruLevel;
         protected $buffer = [];
         protected $handler;
 
         public function __construct($handler) {
-            parent::__construct();
             $this->handler = $handler;
             $this->passthruLevel = Level::Debug;
             
