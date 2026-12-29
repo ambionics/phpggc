@@ -19,6 +19,10 @@ namespace Smarty\Template
 
     class Cached extends GeneratedPhpFile
     {
+        public $source;
+        public $handler;
+        public $lock_id;
+        public $is_locked;
     }
 
     class Source 
@@ -38,6 +42,7 @@ namespace Smarty
 
     class Smarty extends TemplateBase
     {
+        public $cache_locking;
     }
 
     class Template extends TemplateBase 
