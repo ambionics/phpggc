@@ -2,7 +2,7 @@
 
 namespace GadgetChain\Monolog;
 
-class RCE13 extends \PHPGGC\GadgetChain\RCE\FunctionCall
+class RCE12 extends \PHPGGC\GadgetChain\RCE\FunctionCall
 {
     public static $version = '3.0.0 <= 3.13.0+';
     public static $vector = '__destruct';
