@@ -2,7 +2,7 @@
 
 namespace GadgetChain\Laravel;
 
-class RCE24 extends \PHPGGC\GadgetChain\RCE\FunctionCall
+class RCE25 extends \PHPGGC\GadgetChain\RCE\FunctionCall
 {
     public static $version = '12.43.0 <= 13.49.0+';
     public static $vector = '__destruct';
