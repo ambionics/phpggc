@@ -17,7 +17,7 @@ namespace Cake\Controller
 {
     class Controller
     {
-        protected $modelClass;
+        public $modelClass;
         protected $_modelFactories;
         protected $_modelType = 'Table';
 
