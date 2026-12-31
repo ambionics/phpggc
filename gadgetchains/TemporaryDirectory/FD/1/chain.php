@@ -1,6 +1,6 @@
 <?php
 
-namespace GadgetChain\Spatie;
+namespace GadgetChain\TemporaryDirectory;
 
 class FD1 extends \PHPGGC\GadgetChain\FileDelete
 {

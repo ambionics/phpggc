@@ -4,12 +4,12 @@ namespace PhpMyAdmin
 {
     class File
     {
-        // 5.2
+        // 5.1
         protected $name;
         protected $isTemp = true;
-        // before 5.2
-        protected $_name;
-        protected $_is_temp = true;
+        // before 5.1
+        public $_name;
+        public $_is_temp = true;
 
         public function __construct($remote_path)
         {
