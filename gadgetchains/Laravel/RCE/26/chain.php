@@ -2,7 +2,7 @@
 
 namespace GadgetChain\Laravel;
 
-class RCE25 extends \PHPGGC\GadgetChain\RCE\Command
+class RCE26 extends \PHPGGC\GadgetChain\RCE\Command
 {
     public static $version = '11.0.0 <= 13.49.0+';
     public static $vector = '__wakeup';
